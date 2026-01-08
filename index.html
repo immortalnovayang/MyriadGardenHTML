@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Triple Lane Defense Prototype</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div id="game-container">
+        <!-- Top HUD -->
+        <div id="top-hud">
+            <div class="hud-item" id="stage-info">
+                <div class="label">STAGE</div>
+                <div class="value" id="stage-name">覺醒</div>
+            </div>
+            <div class="hud-item central" id="timer-display">
+                <div class="value" id="game-timer">120</div>
+                <div class="label">SECONDS</div>
+            </div>
+            <div class="hud-item" id="base-hp-display">
+                <div class="label">BASE HP</div>
+                <div class="value" id="base-hp">5</div>
+            </div>
+        </div>
+
+        <!-- Main Game Area -->
+        <div id="canvas-wrapper">
+            <canvas id="game-canvas"></canvas>
+            <!-- Overlay for floating texts or effects if needed -->
+            <div id="overlay-layer"></div>
+        </div>
+
+        <!-- Bottom HUD -->
+        <div id="bottom-hud">
+            <div id="mp-container">
+                <div class="energy-bar">
+                    <div class="fill" id="mp-fill" style="width: 50%;"></div>
+                </div>
+                <div class="mp-text"><span id="mp-current">10</span> / <span id="mp-max">20</span> MP</div>
+            </div>
+
+            <div id="pile-info">
+                <span style="color: #4A90E2">DECK: <span id="deck-count">10</span></span>
+                <span style="color: #E02020; margin-left:15px;">DISCARD: <span id="discard-count">0</span></span>
+            </div>
+
+            <div id="hand-container">
+                <!-- Cards will be injected here by JS -->
+            </div>
+        </div>
+
+        <!-- Game Over / Victory Modal -->
+        <div id="modal-screen" class="hidden">
+            <div class="modal-content">
+                <h1 id="modal-title">GAME OVER</h1>
+                <p id="modal-desc">Base destroyed.</p>
+                <div id="modal-rank" class="hidden">RANK: S</div>
+                <button onclick="location.reload()">RETRY</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- PixiJS v8 -->
+    <script src="https://cdn.jsdelivr.net/npm/pixi.js@8/dist/pixi.min.js"></script>
+
+
+    <!-- Scripts -->
+    <script type="module" src="js/configs.js"></script>
+    <script type="module" src="js/entities.js"></script>
+    <script type="module" src="js/ui.js"></script>
+    <script type="module" src="js/game.js"></script>
+</body>
+
+</html>
